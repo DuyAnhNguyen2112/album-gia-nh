@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Phần "head": thông tin cho trình duyệt, người xem không thấy trực tiếp -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhà Mình · Những ngày bên nhau</title>
+  <!-- Không cho Google đưa trang này vào kết quả tìm kiếm -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#7a0f15">
+
+  <!-- Font chữ (đều hỗ trợ tiếng Việt có dấu):
+       Playfair Display = tiêu đề kiểu thiệp mời / tạp chí xưa
+       Be Vietnam Pro   = chữ thường, dễ đọc
+       Dancing Script   = chữ viết tay dưới ảnh -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+  <!-- "?v=..." bắt trình duyệt tải bản mới nhất, không dùng bản cũ đã lưu -->
+  <link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+
+  <!-- Bộ hoa văn vàng dùng lại nhiều nơi (góc thiệp, đường chia) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="goc" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M3 97V34Q3 3 34 3h63"/>
+        <path d="M11 97V40Q11 11 40 11h57"/>
+        <path d="M19 60q0-41 41-41"/>
+        <path d="M26 26q-10 0-10-9t9-9q8 0 8 8"/>
+        <path d="M60 19q8-9 16 0M19 60q-9 8 0 16"/>
+      </g>
+      <circle cx="25" cy="25" r="3.2" fill="currentColor"/>
+      <circle cx="68" cy="11" r="1.8" fill="currentColor"/>
+      <circle cx="11" cy="68" r="1.8" fill="currentColor"/>
+    </symbol>
+    <symbol id="chia" viewBox="0 0 240 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <path d="M4 12h84M152 12h84"/>
+        <path d="M88 12q8-9 16 0t16 0M120 12q8 9 16 0t16 0"/>
+      </g>
+      <path d="M120 3l7 9-7 9-7-9z" fill="currentColor"/>
+      <circle cx="4" cy="12" r="2" fill="currentColor"/><circle cx="236" cy="12" r="2" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <!-- Thanh tiến độ vàng trên cùng -->
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <!-- ===== MÀN MỞ ĐẦU: tấm thiệp đỏ mở ra như hai cánh cửa ===== -->
+  <div class="intro" id="intro">
+    <div class="door left" aria-hidden="true"></div>
+    <div class="door right" aria-hidden="true"></div>
+    <div class="intro-card">
+      <svg class="corner tl" aria-hidden="true"><use href="#goc"/></svg>
+      <svg class="corner tr" aria-hidden="true"><use href="#goc"/></svg>
+      <svg class="corner bl" aria-hidden="true"><use href="#goc"/></svg>
+      <svg class="corner br" aria-hidden="true"><use href="#goc"/></svg>
+      <p class="intro-small">Trân trọng giới thiệu</p>
+      <p class="intro-kicker">Album gia đình</p>
+      <h1 class="intro-title foil">Nhà Mình</h1>
+      <svg class="divider" aria-hidden="true"><use href="#chia"/></svg>
+      <p class="intro-sub">Những ngày bên nhau</p>
+      <p class="intro-meta" id="intro-meta"></p>
+      <button class="btn gold" id="intro-open" type="button">Mở album</button>
+      <p class="intro-nhac" aria-hidden="true">♪ Mở album cùng tiếng piano</p>
+    </div>
+  </div>
+
+  <!-- ===== THANH MENU ===== -->
+  <header class="nav">
+    <a class="logo" href="#top">Nhà Mình</a>
+    <nav>
+      <a href="#hanh-trinh">Hành trình</a>
+      <button class="link-btn" id="play-top" type="button">▶ Trình chiếu</button>
+      <button class="nut-nhac" id="nut-nhac" type="button" aria-pressed="true" aria-label="Tắt nhạc nền"><span class="song" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Nhạc</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== PHẦN MỞ ĐẦU: nền ảnh chuyển động kiểu phim quảng cáo ===== -->
+    <section class="hero" id="top">
+      <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="kicker">Album gia đình</p>
+          <h1>Những ngày <em class="foil">bên nhau</em></h1>
+          <svg class="divider" aria-hidden="true"><use href="#chia"/></svg>
+          <p class="lead">Từ tấm ảnh cưới đen trắng đến chuyến đi rừng thông năm nay: những khoảnh khắc của cả nhà, xếp từ ngày xưa đến bây giờ.</p>
+          <div class="buttons">
+            <a class="btn gold" href="#hanh-trinh">Bắt đầu xem</a>
+            <button class="btn" id="play-hero" type="button">▶ Xem trình chiếu</button>
+          </div>
+        </div>
+        <div class="stack" id="hero-stack" aria-hidden="true"></div>
+      </div>
+      <a class="scroll-cue" href="#hanh-trinh" aria-label="Cuộn xuống"><span></span></a>
+    </section>
+
+    <!-- ===== THANH CHỌN CHƯƠNG ===== -->
+    <nav class="years" id="years" aria-label="Chọn giai đoạn"></nav>
+
+    <!-- ===== CÁC CHƯƠNG: script.js đọc dữ liệu rồi vẽ vào đây ===== -->
+    <div id="hanh-trinh"></div>
+
+    <!-- ===== LỜI KẾT ===== -->
+    <section class="outro">
+      <svg class="corner tl" aria-hidden="true"><use href="#goc"/></svg>
+      <svg class="corner tr" aria-hidden="true"><use href="#goc"/></svg>
+      <svg class="corner bl" aria-hidden="true"><use href="#goc"/></svg>
+      <svg class="corner br" aria-hidden="true"><use href="#goc"/></svg>
+      <p class="kicker">Còn tiếp…</p>
+      <h2 class="foil">Còn nhiều trang nữa đang chờ</h2>
+      <svg class="divider" aria-hidden="true"><use href="#chia"/></svg>
+      <p>Mỗi lần nhà mình có thêm một kỷ niệm, album sẽ dài thêm một chút.</p>
+      <div class="buttons center">
+        <button class="btn gold" id="play-end" type="button">▶ Xem lại trình chiếu</button>
+        <a class="btn" href="#top">Về đầu trang</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Album riêng của gia đình. Vui lòng không chia sẻ đường link ra ngoài.</p>
+  </footer>
+
+  <!-- ===== KHUNG XEM ẢNH TO (LIGHTBOX) ===== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh" hidden>
+    <button class="lb-close" id="lb-close" type="button" aria-label="Đóng">×</button>
+    <figure class="lb-frame">
+      <div class="lb-img"><img id="lb-img" alt=""></div>
+      <figcaption>
+        <span id="lb-cap"></span>
+        <small id="lb-count"></small>
+      </figcaption>
+    </figure>
+    <button class="lb-nav prev" id="lb-prev" type="button" aria-label="Ảnh trước">‹</button>
+    <button class="lb-nav next" id="lb-next" type="button" aria-label="Ảnh sau">›</button>
+  </div>
+
+  <!-- ===== RẠP CHIẾU: trình chiếu toàn màn hình kiểu phim quảng cáo (TVC) ===== -->
+  <div class="cinema" id="cinema" role="dialog" aria-modal="true" aria-label="Trình chiếu" hidden>
+    <div class="cn-stage">
+      <div class="cn-slide" id="cn-a"></div>
+      <div class="cn-slide" id="cn-b"></div>
+    </div>
+    <div class="cn-leak" id="cn-leak" aria-hidden="true"></div>
+    <div class="cn-vignette" aria-hidden="true"></div>
+    <div class="cn-bars" aria-hidden="true"></div>
+    <div class="cn-lower" id="cn-lower" aria-live="polite">
+      <span class="cn-line"></span>
+      <p id="cn-cap"></p>
+      <small id="cn-meta"></small>
+    </div>
+    <div class="cn-progress" id="cn-progress" aria-hidden="true"></div>
+    <div class="cn-ui">
+      <button type="button" id="cn-prev" aria-label="Lùi lại">‹</button>
+      <button type="button" id="cn-pause" aria-label="Tạm dừng">❚❚</button>
+      <button type="button" id="cn-next" aria-label="Tiếp theo">›</button>
+    </div>
+    <button class="cn-close" id="cn-close" type="button" aria-label="Đóng trình chiếu">×</button>
+  </div>
+
+  <script src="script.js?v=8"></script>
+</body>
+</html>
